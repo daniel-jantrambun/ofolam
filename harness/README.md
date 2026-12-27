@@ -10,6 +10,7 @@ What surrounds an agent (or a person) working on Ofolam: how to proceed, and how
 | `worktree-clean.sh` | Lists or removes merged worktrees, run by `pnpm worktree:clean` |
 | `../.claude/skills/worktree-pr/` | Skill: from the worktree to the pull request |
 | `../.claude/skills/worktree-clean/` | Skill: clean-up once merged |
+| `../.claude/skills/plan-step/` | Skill: the next step of a plan in `docs/plans/active/` |
 | `ui/check.ts` | UI scenarios, run by `pnpm check:ui` |
 | `ui/fake-api.ts` | Replaces `src/lib/api.ts`: no Strava account, no worker |
 | `ui/vite.config.ts` | Serves the real app with the fake API |
@@ -20,11 +21,13 @@ Every change, however small, has its own worktree and ends with a pull request. 
 checkout.
 
 1. Create the worktree (`worktree-pr` skill, "Start"), and work only in its folder.
-2. Read `docs/architecture.md` and the decisions that touch the area.
+2. Read `docs/architecture.md`, and the product spec, conventions and decisions that touch the area. If the task
+   takes several steps, write a plan first (`docs/plans/README.md`) and have it approved.
 3. Make the change, with a unit test when it is pure logic (`src/lib/`, `worker/`).
 4. Run `pnpm check`. If `src/` changed, also run `pnpm check:ui` and look at the screenshots.
 5. Go through the matching list in `checklists.md`.
 6. If the change settles a question someone could reopen later, record it in `docs/decisions/`.
+   If it changes what a feature does, update its spec in `docs/product/`.
 7. Commit, push and open the pull request (`worktree-pr` skill, "Finish"), then give its link.
 
 When a mistake gets through, add the check that would have caught it: a unit test or a UI scenario if

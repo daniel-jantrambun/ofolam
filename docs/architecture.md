@@ -1,6 +1,7 @@
 # Architecture
 
-Feature by feature explanations are in the [README](../README.md#how-it-works). This page is the map.
+What each feature does is in [product/](product/README.md); sign-in, tokens, caches and languages are explained
+in the [README](../README.md#how-it-works). This page is the map.
 
 ## Overview
 
