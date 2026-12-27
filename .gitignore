@@ -6,6 +6,7 @@ dev-dist
 .env
 .harness/
 harness/ui/out/
+.worktrees/
 .vscode/
 design/*
 videos/*

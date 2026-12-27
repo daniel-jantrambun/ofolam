@@ -31,6 +31,7 @@ pnpm dev                   # Dev server (frontend + worker) on http://localhost:
 pnpm build                 # Typecheck (tsc -b) + Vite build
 pnpm lint                  # Biome (format + lint) + typecheck
 pnpm test                  # Unit tests (vitest, node environment, src/ and worker/)
+pnpm worktree <branch>     # Create the worktree of a change, in .worktrees/
 pnpm check                 # Lint + unit tests + build, same as the CI
 pnpm check:ui [name]       # Drive the real UI in a headless browser, on a fake API
 pnpm dev:fake              # Same UI and fake API, to open in a browser (http://localhost:5311)
@@ -75,5 +76,13 @@ Buttons need an explicit `type`. Run `pnpm lint` before finishing.
 
 ## Changes workflow
 
-After making changes, `pnpm check` must pass, and `pnpm check:ui` too when `src/` changed. Then go through
-the matching list in `harness/checklists.md`.
+Every change goes through its own worktree and a pull request, without waiting to be asked. Follow the
+`worktree-pr` skill (`.claude/skills/worktree-pr/SKILL.md`):
+
+1. Before the first edit, run `pnpm worktree <branch>` and work only in the folder it prints
+   (`.worktrees/<branch>`). Never edit files in the main checkout.
+2. When the change is done and checked, commit, push the branch and open a pull request towards `main`.
+3. Never merge it and never push to `main`: that deploys to production.
+
+Before the pull request, `pnpm check` must pass, and `pnpm check:ui` too when `src/` changed. Then go through
+the matching list in `harness/checklists.md`. Details in `harness/README.md`.

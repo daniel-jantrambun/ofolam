@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "lint": "biome check . && tsc -b --noEmit",
+    "worktree": "sh harness/worktree.sh",
     "check": "pnpm lint && pnpm test && pnpm build",
     "check:ui": "node harness/ui/check.ts",
     "dev:fake": "vite --config harness/ui/vite.config.ts",

@@ -6,20 +6,32 @@ What surrounds an agent (or a person) working on Ofolam: how to proceed, and how
 | File | Purpose |
 |---|---|
 | `checklists.md` | What to verify, by kind of change |
+| `worktree.sh` | Creates the worktree of a change, run by `pnpm worktree` |
+| `../.claude/skills/worktree-pr/` | Skill: from the worktree to the pull request |
 | `ui/check.ts` | UI scenarios, run by `pnpm check:ui` |
 | `ui/fake-api.ts` | Replaces `src/lib/api.ts`: no Strava account, no worker |
 | `ui/vite.config.ts` | Serves the real app with the fake API |
 
 ## Working on a change
 
-1. Read `docs/architecture.md` and the decisions that touch the area.
-2. Make the change, with a unit test when it is pure logic (`src/lib/`, `worker/`).
-3. Run `pnpm check`. If `src/` changed, also run `pnpm check:ui` and look at the screenshots.
-4. Go through the matching list in `checklists.md`.
-5. If the change settles a question someone could reopen later, record it in `docs/decisions/`.
+Every change, however small, has its own worktree and ends with a pull request. Never edit files in the main
+checkout.
+
+1. Create the worktree (`worktree-pr` skill, "Start"), and work only in its folder.
+2. Read `docs/architecture.md` and the decisions that touch the area.
+3. Make the change, with a unit test when it is pure logic (`src/lib/`, `worker/`).
+4. Run `pnpm check`. If `src/` changed, also run `pnpm check:ui` and look at the screenshots.
+5. Go through the matching list in `checklists.md`.
+6. If the change settles a question someone could reopen later, record it in `docs/decisions/`.
+7. Commit, push and open the pull request (`worktree-pr` skill, "Finish"), then give its link.
 
 When a mistake gets through, add the check that would have caught it: a unit test or a UI scenario if
 possible, a line in `checklists.md` otherwise.
+
+## Worktree and pull request
+
+The procedure is the `worktree-pr` skill, in `.claude/skills/worktree-pr/SKILL.md`. Claude Code loads it by
+itself, or with `/worktree-pr`. Other agents, and people, can read it as a plain document.
 
 ## UI checks
 
