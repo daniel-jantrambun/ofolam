@@ -11,6 +11,7 @@ What surrounds an agent (or a person) working on Ofolam: how to proceed, and how
 | `../.claude/skills/worktree-pr/` | Skill: from the worktree to the pull request |
 | `../.claude/skills/worktree-clean/` | Skill: clean-up once merged |
 | `../.claude/skills/plan-step/` | Skill: the next step of a plan in `docs/plans/active/` |
+| `rules/function-size/` | Rule: maximum length and complexity of a function, run by `pnpm check` |
 | `ui/check.ts` | UI scenarios, run by `pnpm check:ui` |
 | `ui/fake-api.ts` | Replaces `src/lib/api.ts`: no Strava account, no worker |
 | `ui/vite.config.ts` | Serves the real app with the fake API |

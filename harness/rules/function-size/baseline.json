@@ -1,0 +1,148 @@
+{
+  "src/App.tsx": {
+    "App": {
+      "lines": 69,
+      "complexity": 0
+    }
+  },
+  "src/components/ActivityList.tsx": {
+    "ActivityList": {
+      "lines": 130,
+      "complexity": 0
+    },
+    "MultiRow": {
+      "lines": 66,
+      "complexity": 0
+    }
+  },
+  "src/components/CardOverlay.tsx": {
+    "CardOverlay": {
+      "lines": 205,
+      "complexity": 0
+    },
+    "CardOverlay.onPointerDown": {
+      "lines": 0,
+      "complexity": 28
+    },
+    "CardOverlay.onPointerMove": {
+      "lines": 0,
+      "complexity": 18
+    }
+  },
+  "src/components/ColorPicker.tsx": {
+    "ColorPicker": {
+      "lines": 55,
+      "complexity": 0
+    }
+  },
+  "src/components/Editor.tsx": {
+    "Editor": {
+      "lines": 1674,
+      "complexity": 115
+    },
+    "Editor.onPickPhoto": {
+      "lines": 0,
+      "complexity": 20
+    },
+    "Editor.applyTextStyles": {
+      "lines": 0,
+      "complexity": 23
+    },
+    "Editor.alignSelection": {
+      "lines": 51,
+      "complexity": 34
+    },
+    "Editor.alignSelection.aligned": {
+      "lines": 0,
+      "complexity": 18
+    },
+    "Editor.onOverlayChange.setOpts()": {
+      "lines": 0,
+      "complexity": 18
+    },
+    "EditorNav": {
+      "lines": 51,
+      "complexity": 0
+    }
+  },
+  "src/components/FaqPage.tsx": {
+    "FaqPage": {
+      "lines": 63,
+      "complexity": 0
+    }
+  },
+  "src/components/Login.tsx": {
+    "Login": {
+      "lines": 53,
+      "complexity": 0
+    }
+  },
+  "src/components/PhotoCropper.tsx": {
+    "PhotoCropper": {
+      "lines": 106,
+      "complexity": 0
+    }
+  },
+  "src/components/PhotoStrip.tsx": {
+    "PhotoStrip": {
+      "lines": 83,
+      "complexity": 0
+    },
+    "PhotoThumb": {
+      "lines": 53,
+      "complexity": 0
+    }
+  },
+  "src/components/SettingsMenu.tsx": {
+    "SettingsMenu": {
+      "lines": 152,
+      "complexity": 0
+    }
+  },
+  "src/components/TemplateStrip.tsx": {
+    "TemplateStrip": {
+      "lines": 63,
+      "complexity": 0
+    },
+    "MoreDialog": {
+      "lines": 64,
+      "complexity": 0
+    }
+  },
+  "src/components/TextStylePanel.tsx": {
+    "TextStylePanel": {
+      "lines": 73,
+      "complexity": 0
+    }
+  },
+  "src/components/VideoTrimmer.tsx": {
+    "TimeField": {
+      "lines": 56,
+      "complexity": 0
+    }
+  },
+  "src/lib/render.ts": {
+    "wrapLines": {
+      "lines": 0,
+      "complexity": 17
+    },
+    "renderCard": {
+      "lines": 437,
+      "complexity": 80
+    },
+    "renderCard.set()": {
+      "lines": 0,
+      "complexity": 17
+    },
+    "renderCard.withShadow()": {
+      "lines": 76,
+      "complexity": 32
+    }
+  },
+  "src/lib/video.ts": {
+    "exportVideo": {
+      "lines": 65,
+      "complexity": 0
+    }
+  }
+}
