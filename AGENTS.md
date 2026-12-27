@@ -32,6 +32,7 @@ pnpm build                 # Typecheck (tsc -b) + Vite build
 pnpm lint                  # Biome (format + lint) + typecheck
 pnpm test                  # Unit tests (vitest, node environment, src/ and worker/)
 pnpm worktree <branch>     # Create the worktree of a change, in .worktrees/
+pnpm worktree:clean        # List merged worktrees; with <branch>, remove them
 pnpm check                 # Lint + unit tests + build, same as the CI
 pnpm check:ui [name]       # Drive the real UI in a headless browser, on a fake API
 pnpm dev:fake              # Same UI and fake API, to open in a browser (http://localhost:5311)
