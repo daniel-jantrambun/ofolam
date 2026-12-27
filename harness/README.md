@@ -7,7 +7,9 @@ What surrounds an agent (or a person) working on Ofolam: how to proceed, and how
 |---|---|
 | `checklists.md` | What to verify, by kind of change |
 | `worktree.sh` | Creates the worktree of a change, run by `pnpm worktree` |
+| `worktree-clean.sh` | Lists or removes merged worktrees, run by `pnpm worktree:clean` |
 | `../.claude/skills/worktree-pr/` | Skill: from the worktree to the pull request |
+| `../.claude/skills/worktree-clean/` | Skill: clean-up once merged |
 | `ui/check.ts` | UI scenarios, run by `pnpm check:ui` |
 | `ui/fake-api.ts` | Replaces `src/lib/api.ts`: no Strava account, no worker |
 | `ui/vite.config.ts` | Serves the real app with the fake API |
@@ -32,6 +34,8 @@ possible, a line in `checklists.md` otherwise.
 
 The procedure is the `worktree-pr` skill, in `.claude/skills/worktree-pr/SKILL.md`. Claude Code loads it by
 itself, or with `/worktree-pr`. Other agents, and people, can read it as a plain document.
+
+Once the pull request is merged, the `worktree-clean` skill removes the worktree and its local branch.
 
 ## UI checks
 

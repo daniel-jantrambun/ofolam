@@ -66,9 +66,4 @@ prints to open the pull request.
 
 ## After the merge
 
-When the user asks to clean up, check that the pull request is merged, then from the main checkout:
-
-```sh
-git worktree remove .worktrees/<folder>
-git branch -D <branch>
-```
+The `worktree-clean` skill removes the worktree and its local branch.
