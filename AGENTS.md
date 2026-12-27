@@ -36,7 +36,8 @@ pnpm lint                  # Biome (format + lint) + typecheck
 pnpm test                  # Unit tests (vitest, node environment, src/ and worker/)
 pnpm worktree <branch>     # Create the worktree of a change, in .worktrees/
 pnpm worktree:clean        # List merged worktrees; with <branch>, remove them
-pnpm check                 # Lint + unit tests + build, same as the CI
+pnpm check                 # Lint + function size + unit tests + build, same as the CI
+pnpm check:functions       # Refuse functions too long or too complex; --tighten updates the baseline
 pnpm check:ui [name]       # Drive the real UI in a headless browser, on a fake API
 pnpm dev:fake              # Same UI and fake API, to open in a browser (http://localhost:5311)
 pnpm format                # Apply Biome formatting
@@ -68,6 +69,8 @@ Buttons need an explicit `type`. Run `pnpm lint` before finishing.
 
 ## Code style
 
+- A function has at most 50 lines and a cognitive complexity of 15 (`pnpm check:functions`). Split it rather
+  than touch the baseline; see `harness/rules/function-size/README.md`.
 - Strict TypeScript. Never use `any` or disable strict mode; use `unknown` + type guards, or better,
   proper types.
 - All code comments in English, regardless of the language used in chat.
