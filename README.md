@@ -221,6 +221,8 @@ src/lib/       api, cache, polyline, formats, canvas rendering, map tiles, shari
 src/i18n/      dictionaries and language switcher
 src/components Login, ActivityList, Editor and its panels (overlay, cropper, color/text style…)
 migrations/    D1 schema, one SQL file per migration
+harness/       how agents work on the project, and the UI checks (`pnpm check:ui`)
+docs/          architecture and decisions
 ```
 
 ## License
