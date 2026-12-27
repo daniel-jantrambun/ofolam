@@ -1,6 +1,6 @@
 # Subject
 
-- **Status**: active | done on YYYY-MM-DD (pull requests #N, #N)
+- **Status**: draft | active | done on YYYY-MM-DD
 - **Request**: what was asked, in one or two sentences.
 - **References**: product specs and decisions that apply.
 
@@ -14,7 +14,7 @@ Questions for the user, each with a recommended answer. Empty before the first s
 
 ## Steps
 
-One pull request each.
+One pull request each, in order. Say so if a step does not depend on the previous one.
 
 - [ ] 1. Step: what changes, and how we know it is finished.
 - [ ] 2. Step

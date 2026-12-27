@@ -10,6 +10,7 @@ What surrounds an agent (or a person) working on Ofolam: how to proceed, and how
 | `worktree-clean.sh` | Lists or removes merged worktrees, run by `pnpm worktree:clean` |
 | `../.claude/skills/worktree-pr/` | Skill: from the worktree to the pull request |
 | `../.claude/skills/worktree-clean/` | Skill: clean-up once merged |
+| `../.claude/skills/plan-step/` | Skill: the next step of a plan in `docs/plans/active/` |
 | `ui/check.ts` | UI scenarios, run by `pnpm check:ui` |
 | `ui/fake-api.ts` | Replaces `src/lib/api.ts`: no Strava account, no worker |
 | `ui/vite.config.ts` | Serves the real app with the fake API |
