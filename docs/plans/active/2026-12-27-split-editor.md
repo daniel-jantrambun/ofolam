@@ -1,11 +1,11 @@
 # Split `Editor`
 
-- **Status**: draft
+- **Status**: active
 - **Request**: split the `Editor` component, which the function size rule keeps from growing.
-- **References**: decision 0007 and `harness/rules/function-size/README.md` (pull request #37, to merge before
-  step 1), [card](../../product/card.md), [backgrounds](../../product/backgrounds.md),
-  [templates](../../product/templates.md), [sharing](../../product/sharing.md),
-  [interface conventions](../../design/README.md).
+- **References**: decision [0007](../../decisions/0007-function-size.md) and its
+  [rule](../../../harness/rules/function-size/README.md), [card](../../product/card.md),
+  [backgrounds](../../product/backgrounds.md), [templates](../../product/templates.md),
+  [sharing](../../product/sharing.md), [interface conventions](../../design/README.md).
 
 ## Goal
 
@@ -45,10 +45,12 @@ Both were reproduced in the real app, in a headless browser.
 
 ## To confirm
 
-1. Fix these two bugs as part of this plan? Recommended: yes. The first has its own step (2), so that a change of
-   behaviour is never mixed with a move of code. The second goes away by itself in step 5.
-2. Hold back new editor features until the plan is done? Recommended: yes for large ones. Each would conflict with
-   the step in progress. An urgent fix can go in between two steps.
+Nothing left. Settled on 2026-12-27:
+
+1. The two bugs are fixed as part of this plan. The first has its own step (2), so that a change of behaviour is
+   never mixed with a move of code. The second goes away by itself in step 5.
+2. Large new editor features wait until the plan is done, since each would conflict with the step in progress. An
+   urgent fix can go in between two steps.
 
 ## Steps
 
