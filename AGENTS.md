@@ -7,12 +7,6 @@ Guidance for agents when working in this repository.
 Ofolam is a PWA that turns a Strava activity into a shareable visual (story, post, sticker).
 Single package, no monorepo. See `README.md` for setup, deployment and how the app works.
 
-Before a change, read what applies:
-
-- `harness/README.md`: how to work here, which checks to run for which change.
-- `docs/architecture.md`: where things live and the rules that hold across files.
-- `docs/decisions/`: why things are the way they are. Do not undo a decision without recording a new one.
-
 - **Frontend** (`src/`): Vite + React 19 + Tailwind v4. Rendering is 100% client-side on a canvas
   (`src/lib/render.ts`); the editor UI lives in `src/components/`.
 - **API** (`worker/`): Cloudflare Worker with Hono. OAuth with Strava, token refresh, Strava proxy,
@@ -21,6 +15,15 @@ Before a change, read what applies:
   an HMAC of their provider id (`athleteKey` in `worker/crypto.ts`); the raw id is never stored.
 - **i18n**: `src/i18n/` (English, French, Spanish, Italian, German). Every user-facing string goes through the dictionaries;
   the others are typed against `en.ts`, so a missing key fails the build.
+
+Before a change, read what applies:
+
+- `harness/README.md`: how to work here, which checks to run for which change.
+- `docs/architecture.md`: where things live and the rules that hold across files.
+- `docs/product/`: what each feature does. Update the spec in the same pull request as the behaviour.
+- `docs/design/`: interface conventions.
+- `docs/decisions/`: why things are the way they are. Do not undo a decision without recording a new one.
+- `docs/plans/`: a task in several steps starts with a plan there, approved before the first step.
 
 ## Commands
 

@@ -119,22 +119,14 @@ Never edit a migration that has been applied: add a new one instead.
 
 ## How it works
 
+What each feature does, and by which rules, is in [docs/product/](docs/product/README.md): card, backgrounds,
+templates, multisport events, sharing. This section covers the rest.
+
 **Installing.** Ofolam is a PWA: one link, no store. The "Install the app" button (login page and
 settings menu) triggers the browser's own install prompt where there is one (Chrome, Edge, Samsung
 Internet) and shows the Share → "Add to Home Screen" steps on iOS, where Safari offers no prompt.
 It is hidden once the app runs installed, and in browsers that cannot install. The manifest
 screenshots in `public/screenshot-*.png` feed Chrome's richer install sheet.
-
-**Backgrounds and carousel.** Three backgrounds: Image, Video, Sticker (transparent). Image holds
-a list of one to ten slides (`CardOptions.slides`, `slideIndex`, `SLIDES_MAX`), each with a kind
-(photo, map, light, night) and its own settings: framing for a photo, style and intensity for a
-map, tint for a plain fill. A slide keeps the settings of every kind, so switching its kind back
-and forth loses nothing. Texts, route and credits are shared: the same card is drawn once per
-slide. With several slides, thumbnails and a pager under the preview switch between them, and
-dragging a thumbnail reorders them (pointer events, so it works with a finger too; Shift + arrow
-on the keyboard). Share sends all the PNGs in one `navigator.share` call (Instagram offers them
-as one post) and the download entry saves them numbered (`ofolam-<id>-1.png`, ...). The editor
-remembers the kind and settings of the slide last shown, never the photos.
 
 **FAQ.** `#/faq` (settings menu), content in `src/faq/`, one file per language: data retention,
 publishing options (story, sticker, carousel, video), the app. Keep its facts in sync with the
@@ -167,44 +159,9 @@ the PWA.
 **Theme.** Light, dark or system, stored in localStorage (`src/theme.tsx`). Semantic color roles are
 defined once in `src/index.css` and redefined for the dark theme; the exported image is unaffected.
 
-**Rendering.** 100% client-side, on a canvas (`src/lib/render.ts`). Formats: story 1080×1920,
-post 1080×1350, square 1080×1080, landscape 1920×1080. The Strava polyline is decoded and projected
-in Web Mercator (`src/lib/polyline.ts`). The editor lets you move, resize and stack the route and
-every text block, style texts (font, color, size), align a multi-selection, crop a background photo,
-and undo/redo (`src/components/Editor.tsx`). The last used settings (background, format, elements,
-styles, …) are remembered in localStorage and applied to the next activity.
-
-**Multisport events.** Back-to-back activities (next start within 10 min of the previous end, e.g.
-swim → T1 → bike → T2 → run) are grouped client-side into one event (`src/lib/multisport.ts`): a
-single row in the list, unfoldable into its legs, labelled triathlon / duathlon / swim & run /
-aquabike from the sport sequence. Its card draws every leg's route in its own color on a shared
-projection, the total time (transitions included) and one compact line per leg; distance, pace and
-elevation are not shown for an event. Each leg can still be opened on its own.
-
-**Templates.** The "Fond" tab starts with a strip of live thumbnails: the current activity drawn
-with each template. Built-in templates ship with the app (`src/lib/templates.ts`); personal ones are
-saved in D1 per athlete (`templates` table, `/api/templates`, 20 max) and cached locally. A template
-is a layout: elements, positions, styles. The format and the background are chosen separately and
-never change when a template is applied; the photo crop and a custom title are not part of it either.
-The strip shows the base layouts and the personal templates; a "More" button opens a dialog with
-variations of the base layouts (route color picked up by the stats, text sizes, fonts), generated in
-`src/lib/templates.ts`.
-
-**Map background.** The "Map" background draws raster tiles in the exact projection of the route
-(`src/lib/tiles.ts`): the map follows the route's box. Default provider: Stadia Maps (OpenStreetMap
-data, free for non-commercial use; see "Map tiles" above for the required domain registration). Another provider can be set through `VITE_TILES_*` in `.env` (see `.env.example`, with a
-MapTiler example). The provider must send CORS headers: tiles are loaded with `crossOrigin` so the
-canvas stays exportable. Showing a map sends the route's area to the tile server.
-
 **Legal pages.** Privacy policy, terms of use and legal notice (`src/legal/`, English + French),
 served on the hash routes `#/privacy`, `#/terms`, `#/legal` and linked under the sign-in button.
 The publisher name and contact email come from `VITE_LEGAL_NAME` and `VITE_CONTACT_EMAIL`.
-
-**Sharing.**
-- *Share*: Web Share API, opens the native sheet (Instagram, WhatsApp, …). The blob is computed ahead
-  of time so `navigator.share` runs directly inside the click handler (a Safari requirement).
-- *Copy sticker*: Clipboard API, to paste into the Instagram story editor.
-- *Download*: desktop fallback.
 
 ## Before opening to other users
 
@@ -222,7 +179,7 @@ src/i18n/      dictionaries and language switcher
 src/components Login, ActivityList, Editor and its panels (overlay, cropper, color/text style…)
 migrations/    D1 schema, one SQL file per migration
 harness/       how agents work on the project, and the UI checks (`pnpm check:ui`)
-docs/          architecture and decisions
+docs/          architecture, decisions, product specs, interface conventions, plans
 ```
 
 ## License
