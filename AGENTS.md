@@ -76,7 +76,8 @@ Buttons need an explicit `type`. Run `pnpm lint` before finishing.
 
 ## Changes workflow
 
-Every change goes through its own worktree and a pull request, without waiting to be asked:
+Every change goes through its own worktree and a pull request, without waiting to be asked. Follow the
+`worktree-pr` skill (`.claude/skills/worktree-pr/SKILL.md`):
 
 1. Before the first edit, run `pnpm worktree <branch>` and work only in the folder it prints
    (`.worktrees/<branch>`). Never edit files in the main checkout.
