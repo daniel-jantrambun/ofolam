@@ -11,7 +11,6 @@ import ColorPicker from "./ColorPicker";
 type Props = {
   value: TextStyle;
   onChange: (style: TextStyle) => void;
-  onDone: () => void;
 };
 
 const FONT_KEYS: FontKey[] = ["display", "sans", "serif", "mono"];
@@ -23,38 +22,13 @@ const FONT_PREVIEW: Record<FontKey, string> = {
 };
 
 /** Font, color, weight and position controls for one text block. */
-export default function TextStylePanel({ value, onChange, onDone }: Props) {
+export default function TextStylePanel({ value, onChange }: Props) {
   const { t } = useI18n();
   const set = <K extends keyof TextStyle>(k: K, v: TextStyle[K]) => onChange({ ...value, [k]: v });
 
   return (
-    <div className="space-y-4">
-      <div>
-        <p className="field-label">{t.editor.font}</p>
-        <div className="flex flex-wrap gap-2">
-          {FONT_KEYS.map((f) => {
-            const on = value.font === f;
-            return (
-              <button
-                type="button"
-                key={f}
-                onClick={() => set("font", on ? null : f)}
-                aria-pressed={on}
-                className={`chip ${FONT_PREVIEW[f]}`}
-              >
-                {t.editor.fonts[f]}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div>
-        <p className="field-label">{t.editor.color}</p>
-        <ColorPicker value={value.color} onChange={(c) => set("color", c)} allowAuto />
-      </div>
-
-      <div>
+    <div>
+      <div className="mb-4">
         <div className="flex items-center justify-between text-sm">
           <label htmlFor="text-size" className="text-muted">
             {t.editor.textSize}
@@ -79,7 +53,29 @@ export default function TextStylePanel({ value, onChange, onDone }: Props) {
           className="range w-full"
         />
       </div>
-
+      <div className="mb-4">
+        <p className="field-label">{t.editor.color}</p>
+        <ColorPicker value={value.color} onChange={(c) => set("color", c)} allowAuto />
+      </div>
+      <div className="mb-4">
+        <p className="field-label">{t.editor.font}</p>
+        <div className="flex flex-wrap gap-2">
+          {FONT_KEYS.map((f) => {
+            const on = value.font === f;
+            return (
+              <button
+                type="button"
+                key={f}
+                onClick={() => set("font", on ? null : f)}
+                aria-pressed={on}
+                className={`chip ${FONT_PREVIEW[f]}`}
+              >
+                {t.editor.fonts[f]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <div className="flex flex-wrap items-center gap-4">
         {value.pos && (
           <button type="button" onClick={() => set("pos", null)} className="link text-sm">
@@ -96,10 +92,6 @@ export default function TextStylePanel({ value, onChange, onDone }: Props) {
           </button>
         )}
       </div>
-
-      <button type="button" onClick={onDone} className="btn btn-secondary">
-        {t.editor.routeDone}
-      </button>
     </div>
   );
 }

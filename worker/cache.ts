@@ -1,4 +1,5 @@
-import type { Env } from "./strava";
+import type { Env } from "./env";
+import type { ProviderName } from "./providers/types";
 
 /** Activities list: short TTL so a freshly recorded activity shows up quickly. */
 export const LIST_TTL_S = 5 * 60;
@@ -15,13 +16,18 @@ export async function cached<T>(
   key: string,
   ttlSeconds: number,
   loader: () => Promise<T>,
+  /** Skip the cached value (user-requested refresh); the fresh result is still stored. */
+  bypass = false,
 ): Promise<T> {
-  const hit = await env.CACHE.get<T>(key, "json");
+  const hit = bypass ? null : await env.CACHE.get<T>(key, "json");
   if (hit !== null) return hit;
   const value = await loader();
   await env.CACHE.put(key, JSON.stringify(value), { expirationTtl: ttlSeconds });
   return value;
 }
 
-export const listKey = (athleteId: number, page: number) => `activities:${athleteId}:p${page}`;
-export const activityKey = (athleteId: number, id: string | number) => `activity:${athleteId}:${id}`;
+// Keyed by the pseudonymous athlete key (see crypto.ts), never by the provider's athlete id
+export const listKey = (provider: ProviderName, athleteKey: string, page: number) =>
+  `activities:${provider}:${athleteKey}:p${page}`;
+export const activityKey = (provider: ProviderName, athleteKey: string, id: string | number) =>
+  `activity:${provider}:${athleteKey}:${id}`;

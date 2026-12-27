@@ -5,5 +5,7 @@ dist
 dev-dist
 .env
 .harness/
+harness/ui/out/
 .vscode/
-videos/
+design/*
+videos/*

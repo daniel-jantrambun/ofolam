@@ -13,8 +13,8 @@
   --color-contour: #c9d3c6;
   --color-ink: #17252b;
   --color-ink-soft: #4a5a60;
-  --color-bib: #2b50ff;
-  --color-strava: #fc4c02;
+  --color-bib: #2e4fe6;
+  --color-sunrise: #f2a33a;
 
   /* Semantic roles (light) */
   --color-primary: var(--color-bib);
@@ -25,7 +25,7 @@
   --color-foreground: var(--color-ink);
   --color-muted: var(--color-ink-soft);
   --color-border: var(--color-contour);
-  --color-accent: var(--color-strava);
+  --color-accent: var(--color-sunrise);
   --color-accent-foreground: #ffffff;
   /* Raised surfaces: cards, chips, inputs */
   --color-surface: #ffffff;
@@ -42,7 +42,7 @@
 /* Dark theme: explicit choice, or system preference when nothing was chosen */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-primary: #5b7bff;
+  --color-primary: #5d7bff;
   --color-secondary: #eef1ec;
   --color-secondary-foreground: #17252b;
   --color-background: #0f1a1f;
@@ -58,7 +58,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
     color-scheme: dark;
-    --color-primary: #5b7bff;
+    --color-primary: #5d7bff;
     --color-secondary: #eef1ec;
     --color-secondary-foreground: #17252b;
     --color-background: #0f1a1f;
@@ -230,11 +230,31 @@ body {
   .seg-item:hover {
     color: var(--color-foreground);
   }
+  /* Compact variant for small toolbars (theme / language switchers) */
+  .seg-sm {
+    padding: 0.125rem;
+    border-radius: 0.625rem;
+  }
+  .seg-sm .seg-item {
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.45rem;
+    font-size: 0.75rem;
+  }
   .seg-item[aria-checked="true"],
   .seg-item[aria-pressed="true"] {
     background: var(--color-surface);
     color: var(--color-foreground);
     box-shadow: var(--shadow-card);
+  }
+
+  /* Wrapping: the editor sets --seg-cols so every row holds the same number of options */
+  .seg[data-cols] {
+    display: flex;
+    width: 100%;
+  }
+  .seg[data-cols] .seg-item {
+    /* 1px of slack: rounding must never push the last column to the next row */
+    flex-basis: calc((100% - (var(--seg-cols) - 1) * 0.125rem) / var(--seg-cols) - 1px);
   }
 
   .field-label {
@@ -255,6 +275,10 @@ body {
     transition:
       transform 0.08s ease,
       box-shadow 0.15s ease;
+  }
+  .swatch-sm {
+    height: 2rem;
+    width: 2rem;
   }
   .swatch:hover {
     transform: scale(1.06);
@@ -301,4 +325,51 @@ body {
     0 12px,
     12px -12px,
     -12px 0;
+}
+
+/* Two-handle trimmer: two range inputs stacked on one track, only their thumbs catch the pointer */
+.trim-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.trim-range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.trim-range::-moz-range-track {
+  background: transparent;
+}
+.trim-range::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-surface);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-card);
+  cursor: grab;
+}
+.trim-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-surface);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-card);
+  cursor: grab;
+}
+.trim-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.trim-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

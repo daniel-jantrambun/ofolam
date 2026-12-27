@@ -8,10 +8,13 @@ import type { MercatorTransform } from "./polyline";
  * non-commercial use, no key on localhost, domain registration in production.
  * Whatever the provider, it must send CORS headers so the canvas stays exportable.
  */
-export type MapStyle = "light" | "dark";
+export type MapStyle = "light" | "bright" | "dark" | "ground" | "osm";
 
 const DEFAULT_TILES: Record<MapStyle, string> = {
   light: "https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}@2x.png",
+  bright: "https://tiles.stadiamaps.com/tiles/alidade_bright/{z}/{x}/{y}@2x.png",
+  ground: "https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}@2x.png",
+  osm: "https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}@2x.png",
   dark: "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}@2x.png",
 };
 const DEFAULT_ATTRIBUTION = "© Stadia Maps © OpenMapTiles © OpenStreetMap contributors";
@@ -19,6 +22,9 @@ const DEFAULT_ATTRIBUTION = "© Stadia Maps © OpenMapTiles © OpenStreetMap con
 const env = import.meta.env as Record<string, string | undefined>;
 const TILES: Record<MapStyle, string> = {
   light: env.VITE_TILES_LIGHT || DEFAULT_TILES.light,
+  bright: env.VITE_TILES_BRIGHT || DEFAULT_TILES.bright,
+  ground: env.VITE_TILES_GROUND || DEFAULT_TILES.ground,
+  osm: env.VITE_TILES_OSM || DEFAULT_TILES.osm,
   dark: env.VITE_TILES_DARK || DEFAULT_TILES.dark,
 };
 export const MAP_ATTRIBUTION = env.VITE_TILES_ATTRIBUTION || DEFAULT_ATTRIBUTION;
@@ -26,14 +32,28 @@ export const MAP_ATTRIBUTION = env.VITE_TILES_ATTRIBUTION || DEFAULT_ATTRIBUTION
 /** Logical tile size; we fetch @2x images (512 px) for a sharp 1080 px canvas. */
 const TILE = 256;
 const MAX_ZOOM = 19;
+/** A failed tile is retried after this delay. */
+const RETRY_DELAY_MS = 4000;
 
 const tileUrl = (style: MapStyle, z: number, x: number, y: number) =>
   TILES[style].replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y));
 
 const cache = new Map<string, HTMLImageElement | "loading" | "failed">();
+/**
+ * Redraw callbacks waiting for a tile in flight. Every caller that hits a "loading" tile registers
+ * here: otherwise a render started without a callback (template thumbnails, carousel export)
+ * would swallow the arrival and the main canvas would never be redrawn.
+ */
+const waiters = new Map<string, Set<() => void>>();
+
+const notify = (url: string) => {
+  const cbs = waiters.get(url);
+  waiters.delete(url);
+  for (const cb of cbs ?? []) cb();
+};
 
 /** Returns the tile if cached, otherwise starts loading it and reports back through `onLoad`. */
-function getTile(
+export function getTile(
   style: MapStyle,
   z: number,
   x: number,
@@ -43,15 +63,29 @@ function getTile(
   const url = tileUrl(style, z, x, y);
   const hit = cache.get(url);
   if (hit instanceof HTMLImageElement) return hit;
+  if (onLoad && hit === "loading") {
+    const set = waiters.get(url) ?? new Set();
+    set.add(onLoad);
+    waiters.set(url, set);
+  }
   if (hit) return null;
+  if (onLoad) waiters.set(url, new Set([onLoad]));
   cache.set(url, "loading");
   const img = new Image();
   img.crossOrigin = "anonymous"; // required: a tainted canvas could not be exported
   img.onload = () => {
     cache.set(url, img);
-    onLoad?.();
+    notify(url);
   };
-  img.onerror = () => cache.set(url, "failed");
+  img.onerror = () => {
+    // Transient network errors (QUIC resets, flaky connections) must not leave a hole in the
+    // map until the page is reloaded: forget the failure after a while and redraw, which retries.
+    cache.set(url, "failed");
+    window.setTimeout(() => {
+      cache.delete(url);
+      notify(url);
+    }, RETRY_DELAY_MS);
+  };
   img.src = url;
   return null;
 }
