@@ -57,7 +57,7 @@ Nothing left. Settled on 2026-12-27:
 One pull request each, in this order. Each one leaves the app working, runs `pnpm check:functions --tighten`, and
 adds nothing to the baseline: a function that is moved is split at the same time.
 
-- [ ] 1. **Safety net.** Add UI scenarios for what `pnpm check:ui` does not cover yet: elements shown and hidden,
+- [x] 1. **Safety net.** Add UI scenarios for what `pnpm check:ui` does not cover yet: elements shown and hidden,
   title and text style, multiple selection and alignment, slides added, reordered and removed, photo import,
   personal template saved, applied and deleted, settings found again on the next opening, story guide, undo with
   the keyboard, language change, share, copy and download with the browser functions replaced by fakes. Also save
@@ -94,7 +94,8 @@ Steps 8 and 9 do not depend on each other. All the others follow the previous on
 
 - [ ] `harness/rules/function-size/baseline.json` has no entry left for `Editor.tsx`, and none under
   `src/components/editor/`.
-- [ ] From step 3 on, the cards of all the scenarios are identical, pixel for pixel, between `main` and the branch.
+- [ ] From step 3 on, the cards of all the scenarios are identical, pixel for pixel, between `main` and the branch
+  (`pnpm check:ui --against`, see `harness/README.md`).
 - [ ] Settings saved by the version before step 3 are still read.
 - [ ] On an iPhone and on an Android phone: share a picture, share a carousel, create and share a video, drag an
   element.
@@ -104,15 +105,24 @@ Steps 8 and 9 do not depend on each other. All the others follow the previous on
 - **Each merge goes to production.** Hence small steps. To go back, revert the pull request: there is no database
   or worker change, and the format of the saved settings must not change.
 - **Sharing on Safari** fails if anything is awaited between the tap and `navigator.share`. The headless browser
-  cannot show it: only a real iPhone can (step 7).
+  cannot show Safari's refusal. The `sharing-native` scenario checks that the call comes before the click event is
+  over, but only a real iPhone settles it (step 7).
 - **Order of the effects.** The history, the saved settings, the drawing and the dropping of an outdated video all
   react to `opts`. Moved into hooks, they must keep their order and dependencies.
 - **Slower dragging**, if a hook returns new functions or objects that trigger effects again. To try on a phone at
   steps 6 and 7.
-- **Video export has no automated check** so far. Whether the headless browser can run it is to be tried in step 1;
-  otherwise it is checked by hand.
+- **Video with sound, and gestures on a touch screen** (pinch, long press), have no automated check. To try by hand
+  at steps 7 and 10.
 
 ## Notes
 
 - 2026-12-27: also seen when reading the code, not reproduced. Undoing a change of guide would restore the margins
   but not the guide shown. Step 2 should cover it.
+- 2026-12-27, step 1: 20 scenarios added, 29 in all, in about two minutes. Video export does run in the headless
+  browser, so it has its scenario, with a clip without sound.
+- 2026-12-27, step 1: the scenarios were tried against deliberate faults in `Editor`: a wait before sharing, a
+  stale video kept, a lost setting, a wrong alignment, an undoable change of language, a wrong size limit. All were
+  caught, the last one by the comparison of cards alone.
+- 2026-12-27, step 1: another existing bug, seen in a scenario. Moving the logo to a top corner shifts the texts
+  placed automatically, which can then overlap a text placed by hand: `pickBrandCorner` only looks for overlaps with
+  the logo and the credit. Not fixed; to decide before step 4, which moves this function.

@@ -12,7 +12,10 @@ What surrounds an agent (or a person) working on Ofolam: how to proceed, and how
 | `../.claude/skills/worktree-clean/` | Skill: clean-up once merged |
 | `../.claude/skills/plan-step/` | Skill: the next step of a plan in `docs/plans/active/` |
 | `rules/function-size/` | Rule: maximum length and complexity of a function, run by `pnpm check` |
-| `ui/check.ts` | UI scenarios, run by `pnpm check:ui` |
+| `ui/check.ts` | Plays the UI scenarios, run by `pnpm check:ui` |
+| `ui/scenarios/` | The scenarios, one file per subject |
+| `ui/page.ts` | Gestures shared by the scenarios: open, select, drag, import |
+| `ui/cards.ts` | Saves the final card of each scenario, and compares two runs |
 | `ui/fake-api.ts` | Replaces `src/lib/api.ts`: no Strava account, no worker |
 | `ui/vite.config.ts` | Serves the real app with the fake API |
 
@@ -51,10 +54,24 @@ pnpm dev:fake                           # the same app, to open in a browser
 ```
 
 - Each scenario leaves a screenshot in `harness/ui/out/` (git-ignored), including when it fails.
+- It also leaves the exact card it ends with, in `<scenario>.card.png`.
 - An error in the browser console fails the scenario.
 - The browser is offline, so fonts are fallbacks and map tiles are missing in the screenshots.
 - The app opens signed in, in English. Add `?signed-out` to the URL for the login page.
 - `fake-api.ts` is typed after the real client: when `src/lib/api.ts` changes, lint fails until it follows.
 
-Not covered: the worker, the Strava sign-in, map tiles, video export and the native share sheet. Test those
-with `pnpm dev`, and on a real phone for sign-in and sharing.
+### Comparing with `main`
+
+For a change that must not alter the card, such as moving code: run `pnpm check:ui` in a worktree at `main`, then
+in the worktree of the change:
+
+```sh
+pnpm check:ui --against <main worktree>/harness/ui/out
+```
+
+It fails if a card differs by a single pixel. Both runs must be made on the same machine, since fonts vary.
+
+### Not covered
+
+The worker, the Strava sign-in, map tiles, the sound of videos, gestures with two fingers, and the native share
+sheet, which is replaced by a fake. Test those with `pnpm dev`, and on a real phone for sign-in, sharing and video.

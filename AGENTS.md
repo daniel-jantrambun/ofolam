@@ -39,6 +39,7 @@ pnpm worktree:clean        # List merged worktrees; with <branch>, remove them
 pnpm check                 # Lint + function size + unit tests + build, same as the CI
 pnpm check:functions       # Refuse functions too long or too complex; --tighten updates the baseline
 pnpm check:ui [name]       # Drive the real UI in a headless browser, on a fake API
+                           # --against <folder>: also compare the cards with another run
 pnpm dev:fake              # Same UI and fake API, to open in a browser (http://localhost:5311)
 pnpm format                # Apply Biome formatting
 pnpm run deploy            # Build + wrangler deploy (`pnpm deploy` alone is a pnpm built-in)
@@ -51,7 +52,7 @@ pnpm db:migrate:remote     # Apply pending migrations in production
 
 Use `pnpm lint` and `pnpm build` rather than calling biome, tsc or vite directly.
 Unit tests cover pure logic in `src/lib/` and `worker/` (see `src/lib/tiles.test.ts`); the UI is covered by
-the scenarios of `harness/ui/check.ts`.
+the scenarios of `harness/ui/scenarios/`.
 
 ## Configuration
 
